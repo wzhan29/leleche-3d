@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竹构勒勒车 · 三维结构研究</title>
+<style>
+:root{--ink:#293e38;--muted:#7d867e;--line:#deded2;--paper:#f6f5ee;--green:#365c4c;--gold:#b68b48;--teal:#3d8a85}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ba965b;outline-offset:3px}button{color:inherit}header{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:1px solid var(--line);background:#fbfaf5}.brand{display:flex;align-items:center;gap:15px}.brand-mark{width:40px;height:40px;border:1px solid #97a58e;border-radius:50%;display:grid;place-items:center;font-size:24px;color:var(--green)}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--muted);text-transform:uppercase}h1{font-size:20px;letter-spacing:2px;margin:1px 0;font-weight:600}.header-right{display:flex;gap:18px;align-items:center}.badge{font-size:11px;background:#e9eee4;color:#55705a;padding:5px 10px;border-radius:20px}.subtle{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:calc(100vh - 88px)}.scene{position:relative;min-width:0;overflow:hidden;height:calc(100vh - 88px);min-height:620px;background:radial-gradient(ellipse at 48% 47%,#fffef8 0,#f3f2e8 66%,#eeeee3 100%)}#canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#canvas.dragging{cursor:grabbing}.scene-heading{position:absolute;top:30px;left:34px;pointer-events:none}.scene-heading h2{font-size:25px;letter-spacing:1px;margin:5px 0 8px;font-weight:500}.scene-heading p{font-size:12px;color:var(--muted);margin:0}.scene-heading .number{display:inline-block;color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:3px}.top-actions{position:absolute;right:25px;top:29px;display:flex;gap:8px}.icon-btn{background:#ffffffc9;border:1px solid var(--line);border-radius:9px;width:38px;height:38px;display:grid;place-items:center;font-size:19px}.icon-btn:hover{background:white;border-color:#aab6a4}.legend{position:absolute;top:136px;left:34px;display:flex;gap:16px;font-size:11px;color:var(--muted);pointer-events:none}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--gold)}.dot.teal{background:var(--teal)}.scene-note{position:absolute;left:34px;bottom:93px;font-size:11px;max-width:355px;color:#899084;pointer-events:none}.toolbar{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:6px;background:#fffcf5e8;border:1px solid #dedfd2;box-shadow:0 6px 24px #34433409;border-radius:12px;gap:4px;white-space:nowrap}.toolbar button{border:0;background:transparent;padding:8px 13px;border-radius:7px;font-size:12px}.toolbar button.active{background:var(--green);color:white}.toolbar .sep{width:1px;height:20px;background:var(--line);margin:0 4px}.axis{position:absolute;bottom:31px;left:34px;color:#7e8b7b;font-size:11px;letter-spacing:1px}.model-stamp{position:absolute;bottom:33px;right:25px;font-size:10px;letter-spacing:1px;color:#909589}.panel{background:#fcfbf6;border-left:1px solid var(--line);padding:27px 25px 22px;overflow-y:auto;height:calc(100vh - 88px)}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panel-title h2{font-size:15px;margin:0;font-weight:600}.panel-title span{color:var(--muted);font-size:10px;letter-spacing:1px}.part-list{display:grid;gap:4px}.part-row{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;border-radius:8px}.part-row.selected{background:#edf0e7;border-color:#dce3d4}.part-row input{appearance:none;width:15px;height:15px;border:1px solid #bac3b1;border-radius:4px;margin:0;flex:none;cursor:pointer}.part-row input:checked{background:var(--green);border-color:var(--green)}.part-row input:checked:after{content:'✓';display:block;color:white;font-size:11px;line-height:13px;text-align:center}.part-button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;border:0;background:none;text-align:left}.part-name{font-size:12px}.part-id{color:#a1a68d;font-size:10px;margin-right:8px}.part-count{font-size:10px;color:#929987}hr{border:0;border-top:1px solid var(--line);margin:20px 0}.section-label{font-size:11px;letter-spacing:1px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:12px}.switch-row{display:flex;align-items:center;justify-content:space-between;margin:13px 0;font-size:12px}.switch{appearance:none;width:31px;height:18px;background:#d5dacd;border-radius:12px;position:relative;cursor:pointer;margin:0}.switch:before{content:'';position:absolute;width:12px;height:12px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.2s}.switch:checked{background:var(--green)}.switch:checked:before{left:16px}.range-label{display:flex;justify-content:space-between;font-size:12px;margin:14px 0 4px}.range-label output{font-size:11px;color:var(--muted)}input[type=range]{width:100%;height:4px;accent-color:var(--green);cursor:pointer}.range-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px}.detail{border-left:2px solid #aeb999;padding-left:13px;margin:0 0 18px}.detail h3{font-size:14px;margin:0 0 7px}.detail p{font-size:11px;color:#788073;margin:6px 0;line-height:1.9}.evidence-tag{display:inline-block;background:#eeebdf;color:#8b7950;font-size:10px;padding:2px 7px;border-radius:4px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.metric span{font:20px/1.4 Georgia,serif;color:#52654d}.metric small{display:block;font-size:10px;color:var(--muted)}.explain{background:#eeeee4;border-radius:8px;padding:12px 13px;font-size:11px;color:#76806e;line-height:1.9;margin-top:18px}.explain strong{font-weight:500;color:#58654f}.export{width:100%;padding:9px;background:transparent;border:1px solid #cfd5c4;border-radius:7px;font-size:11px;margin-top:15px}.export:hover{background:#edf0e5}.docs{padding:45px 7vw 55px;border-top:1px solid var(--line);background:#faf9f2}.docs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;max-width:1400px;margin:auto}.docs h3{font-size:14px;font-weight:500;margin:0 0 13px}.docs p,.docs li{font-size:12px;color:#77816f;line-height:1.95}.docs ul{padding-left:17px}.docs a{color:var(--green)}.docs .label{color:#a38a54;font-size:10px;letter-spacing:1.5px;margin-bottom:7px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2d443bec;color:white;font-size:12px;padding:10px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.fallback{position:absolute;top:40%;left:15%;max-width:65%;padding:20px;background:#fff8e5;border:1px solid #d9bb72}.hidden{display:none!important}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 300px}.panel{padding:23px 18px}.scene-heading h2{font-size:21px}.scene-heading{left:23px}.legend{left:23px}.toolbar button{padding:8px 9px}.axis,.model-stamp{display:none}.scene-note{left:23px;max-width:260px}.header-right .subtle{display:none}}
+@media(max-width:760px){header{height:72px;padding:0 18px}h1{font-size:17px}.eyebrow{font-size:8px}.header-right{gap:0}.badge{font-size:10px}.layout{display:block;min-height:0}.scene{height:65vh;min-height:480px}.panel{height:auto;border-left:0;border-top:1px solid var(--line);padding:23px;display:block}.part-list{grid-template-columns:1fr}.scene-heading{top:22px;left:20px}.scene-heading h2{font-size:20px}.scene-heading p{max-width:230px;font-size:10px}.top-actions{right:15px;top:23px}.legend{top:124px;left:20px;font-size:10px}.icon-btn{width:32px;height:32px;font-size:16px}.scene-note{font-size:10px;bottom:79px;max-width:265px;left:20px}.toolbar{bottom:19px;gap:0}.toolbar button{padding:7px 9px;font-size:11px}.docs{padding:30px 23px}.docs-grid{grid-template-columns:1fr;gap:23px}.detail p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.width-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.width-heading h2{font-size:15px;font-weight:600;margin:0}.width-reset{background:transparent;border:1px solid #d7ddce;border-radius:5px;padding:3px 7px;color:#75816d;font-size:10px}.width-reset:hover{background:#edf0e5}.width-hint{color:var(--muted);font-size:10px;margin:11px 0 0;line-height:1.8}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark" aria-hidden="true">竹</div><div><div class="eyebrow">BAMBOO / STRUCTURAL STUDY</div><h1>勒勒车 · 竹构研究</h1></div></div><div class="header-right"><span class="subtle">基于单幅参考图的结构重建</span><span class="badge">交互式三维模型</span></div></header>
+<main class="layout">
+<section class="scene" aria-label="可旋转的勒勒车三维模型">
+<canvas id="canvas" tabindex="0" aria-label="三维模型：拖动旋转，滚轮缩放，方向键旋转，加减键缩放，点击部件查看说明"></canvas>
+<noscript><div class="fallback">请开启浏览器 JavaScript 以显示和操作三维模型。</div></noscript>
+<div class="scene-heading"><span class="number">01 / STRUCTURE EXPLORER</span><h2>一架竹车的结构秩序</h2><p>从纵梁到轮轴，观察杆件如何连接为整体。</p></div>
+<div class="top-actions"><button class="icon-btn" id="reset" title="恢复默认宽度、视角和展示设置" aria-label="恢复默认宽度、视角和展示设置">↺</button><button class="icon-btn" id="snapshot" title="保存模型图片" aria-label="保存模型图片">↓</button></div>
+<div class="legend" id="legend"><span><i class="dot"></i>照片可见 · 几何近似</span><span><i class="dot teal"></i>对称 / 设计补全</span></div>
+<div class="scene-note">拖动旋转 · 滚轮缩放 · 点击部件查看<br>方向键旋转 · ＋ / － 缩放 · 相对单位，无实测尺寸</div>
+<div class="axis">X 长向 · Y 竖向 · Z 横向</div>
+<nav class="toolbar" aria-label="视图切换"><button data-view="perspective" class="active" aria-pressed="true">立体</button><button data-view="side" aria-pressed="false">侧视</button><button data-view="front" aria-pressed="false">端视</button><button data-view="top" aria-pressed="false">俯视</button><span class="sep"></span><button id="rotate" aria-pressed="false">自动旋转</button></nav>
+<div class="model-stamp">MODEL 01 / BAMBOO</div>
+</section>
+<aside class="panel" aria-label="模型控制和结构说明">
+<div class="width-heading"><h2>车身尺寸</h2><button class="width-reset" id="resetWidth" title="仅恢复车身宽度，保留其他展示设置">恢复 1.50 D</button></div>
+<label class="range-label" for="bodyWidth">车身宽度 <output id="widthValue" for="bodyWidth">1.50 D</output></label>
+<input type="range" id="bodyWidth" min="1" max="2.2" step="0.05" value="1.5" aria-label="车身宽度，以轮径 D 为单位" aria-describedby="widthHint">
+<div class="range-ends"><span>1.00 D · 较窄</span><span>2.20 D · 较宽</span></div>
+<p class="width-hint" id="widthHint">D 为轮径。按两侧纵梁中心线计宽，横撑、拉结、轮距和车轴随宽度同步调整。</p>
+<hr>
+<div class="panel-title"><h2>结构图层</h2><span>07 COMPONENTS</span></div>
+<div class="part-list" id="parts"></div>
+<hr>
+<div class="section-label">展示控制 <span style="font-weight:400;color:#929987">VIEW SETTINGS</span></div>
+<label class="switch-row" for="evidence">区分图像依据 / 设计补全<input id="evidence" class="switch" type="checkbox" checked></label>
+<label class="switch-row" for="labels">显示部件标注<input id="labels" class="switch" type="checkbox" checked></label>
+<label class="switch-row" for="dimensions">显示相对尺寸<input id="dimensions" class="switch" type="checkbox"></label>
+<label class="range-label" for="explode">结构拆解 <output id="explodeValue">0%</output></label>
+<input type="range" id="explode" min="0" max="100" value="0" aria-label="结构拆解程度"><div class="range-ends"><span>装配状态</span><span>分离观察</span></div>
+<hr>
+<div class="detail" id="detail" aria-live="polite"></div>
+<div class="section-label" style="margin-bottom:4px">几何基准 <span style="color:#929987;font-weight:400">相对单位</span></div>
+<div class="metrics"><div class="metric"><span>1.00</span><small>轮径 D</small></div><div class="metric"><span>4.72 D</span><small>框架长</small></div><div class="metric"><span id="widthMetric">1.50 D</span><small>当前框架宽</small></div></div>
+<div class="explain"><strong>可调车身 · 沙袋摆放空间。</strong><br>当前车身宽度较初版<span id="widthChange">增加 44%</span>，横撑、竹条拉结、轮距与车轴同步调整。宽度为设计取值，非照片实测尺寸；承载能力未经计算或试验验证。拆解仅用于识别部件，不代表装配顺序。</div>
+<button class="export" id="export">导出三维几何模型 .OBJ ↗</button>
+</aside>
+</main>
+<section class="docs" aria-label="建模依据与结构说明"><div class="docs-grid">
+<div><div class="label">EVIDENCE / 01</div><h3>照片、确认与设计的边界</h3><p>照片可见：狭长开放框架、近侧辐条轮与深色轮毂、上下纵梁、若干横杆和竖撑、斜向杆及细条。竹材和左右对称关系来自你的确认。照片不能提供背面完整形状、真实截面、尺寸或接头内部构造。</p><p>金色表示照片中有对应外形的近似建模；青绿色表示对称复制或设计补全。两种颜色都不代表已经实测。关闭依据着色可查看统一竹材外观。</p></div>
+<div><div class="label">STRUCTURE / 02</div><h3>让构件关系可以被看见</h3><p>设计中的竖向传力路径：上框横杆 → 两侧纵梁与竖撑 → 下纵梁及轴座横梁 → 车轴 → 轮毂、辐条、轮圈。侧面长斜撑和底部交叉竹条用于约束框架侧摆与平面变形。细竹条按拉结构件理解，未计作可靠受压杆。</p><p>不设置照片未见的连续车板。实际装载需另行确定载荷落点、承载横杆和防滑固定。轴端、轴座及套环仅展示概念关系，未设计可制造的轴承、紧固件或榫卯。</p></div>
+<div><div class="label">ASSUMPTIONS / 03</div><h3>相对比例与未定事项</h3><p>采用轮径 D 为基准。框架长约 4.72D；框架宽可在 1.00D 至 2.20D 之间调整，默认 1.50D。当前框架宽 <span id="docWidth">1.50D</span>，轮心横向间距约 <span id="docTrack">1.94D</span>。宽度按两侧纵梁中心线计，均为设计取值。调宽时，轮径、车长和杆件截面保持固定；导出模型使用当前宽度。两轮同轴，轮轴位于框架 A 端至 B 端约 76% 处。辐条按每轮 10 根均布设计；数量、截面及轴座尺寸均待实测。A / B 仅为画面两端编号，不判定行驶方向。</p><p>模型延续照片的竹制实验车外形，着色表达构件的形态依据，不代表可调尺寸来自照片。公开检索未取得可核验的构造资料，因此未引用外部图纸，也不将其宣称为传统勒勒车的标准构造。文件离线可用，不连接外部服务。</p></div>
+</div></section>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+// Standalone, true 3D mesh viewer; no network, packages, or server required.
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const V={add:(a,b)=>a.map((n,i)=>n+b[i]),sub:(a,b)=>a.map((n,i)=>n-b[i]),mul:(a,s)=>a.map(n=>n*s),dot:(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0),cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit:a=>{let l=Math.hypot(...a);return a.map(n=>n/(l||1))}};
+const parts=[
+ {id:'frame',name:'上下纵梁',offset:[0,.18,0],desc:'两侧上下四道长梁形成开放式框架，截面以扁竹条近似。车身宽度可通过滑块调节，横撑、竹条拉结、轮距及车轴同步改变。',evidence:'外形参考照片 / 宽度按需求修改',relation:'横杆连接左右两侧；竖撑与斜撑连接上下纵梁。'},
+ {id:'cross',name:'横杆与竖撑',offset:[0,.90,0],desc:'以横向竹杆连接左右上梁，竖向撑杆维持上下梁间距。端部杆件沿参考图轮廓布置。',evidence:'部分可见 / 遮挡处设计补全',relation:'底部另设横撑，维持车架宽度并形成轴座承托节点。'},
+ {id:'brace',name:'侧面斜撑',offset:[0,.18, .48],desc:'较宽竹条在上下纵梁之间形成三角形单元。近侧按可见斜杆布局，远侧作对称设计。',evidence:'近侧外形可见 / 远侧对称补全',relation:'用于约束侧框剪切变形；节点强度与竹条稳定性仍需检验。'},
+ {id:'ties',name:'细竹条拉结',offset:[0,.65,0],desc:'图中的细线按你确认的细竹条表达。上平面保留细条拉结，并在底平面补入交叉竹条。',evidence:'上部可见近似 / 底部交叉拉结补全',relation:'交叉条交会处不默认固接；只有端点与框架连接。'},
+ {id:'wheels',name:'轮圈、辐条与轮毂',offset:[0,0,1.00],desc:'两只对称同轴车轮，浅竹色轮圈与辐条、深色轮毂。每轮 10 根辐条为均布设计取值。',evidence:'近轮可见近似 / 远轮对称补全',relation:'轮毂接收车轴支承作用，辐条将轮毂与轮圈连接。深色外观不表示特定材料。'},
+ {id:'axle',name:'车轴与轴座',offset:[0,-.25,0],desc:'轮轴横贯左右轮毂，下纵梁通过竹制承托横梁及轴座连接到轮轴。',evidence:'主体被遮挡 / 设计补全',relation:'仅为连接位置示意；转动副、轴承配合及防脱方式未作制造设计。'},
+ {id:'joints',name:'节点与套环示意',offset:[0,.35,0],desc:'仅以竹色套环和叠接外形表示部分节点所在位置。参考图端部可见包覆轮廓，其余为概念补全。',evidence:'局部外形可见 / 多数为设计示意',relation:'套环不等同于已验证的紧固方式，不假设内部存在螺钉、榫头或金属连接件。'}
+];
+const meshes=[];
+function mesh(vertices,faces,group,inferred=false,color='bamboo',side=0){meshes.push({vertices,faces,group,inferred,color,side});}
+function beam(a,b,w,d,group,inferred=false,color='bamboo',side=0){
+ const axis=V.unit(V.sub(b,a));const ref=Math.abs(axis[1])>.95?[1,0,0]:[0,1,0];
+ const u=V.mul(V.unit(V.cross(axis,ref)),w/2),v=V.mul(V.unit(V.cross(axis,u)),d/2);
+ let points=[];for(const p of [a,b])for(const s of [[-1,-1],[1,-1],[1,1],[-1,1]])points.push(V.add(p,V.add(V.mul(u,s[0]),V.mul(v,s[1]))));
+ mesh(points,[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],group,inferred,color,side);
+}
+function cylinder(a,b,r,group,inferred=false,color='bamboo',side=0,segments=12,r2=r){
+ const axis=V.unit(V.sub(b,a)),ref=Math.abs(axis[1])>.95?[1,0,0]:[0,1,0],u=V.unit(V.cross(axis,ref)),v=V.unit(V.cross(axis,u));
+ const points=[],faces=[];
+ for(let k=0;k<2;k++)for(let j=0;j<segments;j++){let t=j/segments*Math.PI*2;points.push(V.add(k?b:a,V.add(V.mul(u,Math.cos(t)*(k?r2:r)),V.mul(v,Math.sin(t)*(k?r2:r)))));}
+ faces.push(Array.from({length:segments},(_,i)=>segments-1-i),Array.from({length:segments},(_,i)=>segments+i));
+ for(let j=0;j<segments;j++){let n=(j+1)%segments;faces.push([j,n,n+segments,j+segments]);}
+ mesh(points,faces,group,inferred,color,side);
+}
+function ring(x,y,z,R,r,width,group,inferred=false,color='bamboo',side=0){
+ const vertices=[],faces=[],n=72;
+ for(let j=0;j<n;j++){let t=2*Math.PI*j/n;for(let k=0;k<4;k++){let radius=k<2?R:r,depth=(k===0||k===3)?-width/2:width/2;vertices.push([x+Math.cos(t)*radius,y+Math.sin(t)*radius,z+depth]);}}
+ for(let j=0;j<n;j++)for(let k=0;k<4;k++)faces.push([j*4+k,((j+1)%n)*4+k,((j+1)%n)*4+(k+1)%4,j*4+(k+1)%4]);
+ mesh(vertices,faces,group,inferred,color,side);
+}
+const yTop=x=>1.25+x*.12,yBottom=x=>.63+x*.12;
+const defaultWidthRatio=1.50;
+let halfWidth=1.08,wheelZ=1.40;
+const wheelX=1.8,wheelY=.72;
+function buildGeometry(widthRatio){
+ halfWidth=wheelY*widthRatio;wheelZ=halfWidth+.32;
+ meshes.length=0;
+// A and B are image-relative endpoints, deliberately not assumed front/rear.
+for(const s of [-1,1]){
+ const z=halfWidth*s,inf=s<0;
+ beam([-3.4,yTop(-3.4),z],[3.4,yTop(3.4),z],.095,.13,'frame',inf);
+ beam([-3.4,yBottom(-3.4),z],[3.4,yBottom(3.4),z],.085,.115,'frame',inf);
+ for(const x of [-3.4,-2.1,-.8,.5,1.8]){
+  beam([x,yBottom(x),z],[x,yTop(x)+.065,z],.065,.065,'cross',inf||x===1.8);
+ }
+ // Side triangular bays, matching the visible family of broad diagonal strips.
+ for(const seg of [[-2.1,'top',-.8,'bottom'],[-.8,'bottom',.5,'top'],[.5,'bottom',1.8,'top'],[1.8,'bottom',3.2,'top']]){
+  const [x,a,xx,b]=seg;beam([x,(a==='top'?yTop:yBottom)(x),z+s*.018],[xx,(b==='top'?yTop:yBottom)(xx),z+s*.018],.034,.038,'brace',inf);
+ }
+ for(const x of [-3.0,-2.1,-.8,.5,1.8,3.35]){
+  const y=yTop(x);beam([x-.025,y-.083,z],[x-.025,y+.083,z],.135,.032,'joints',inf||x!==-3.0,'joint');
+  beam([x+.026,y-.083,z],[x+.026,y+.083,z],.135,.018,'joints',inf||x!==-3.0,'joint');
+ }
+ for(const x of [-3.0,-2.1,-.8,.5])beam([x,yBottom(x)-.07,z],[x,yBottom(x)+.07,z],.125,.028,'joints',inf||x!==-3.0,'joint');
+}
+for(const x of [-2.1,-.8,.5,1.8,3.4])beam([x,yTop(x)+.045,-halfWidth-.07],[x,yTop(x)+.045,halfWidth+.07],.06,.045,'cross',false);
+for(const x of [-3.4,-.8,.5,1.8,3.4])beam([x,yBottom(x),-halfWidth-.03],[x,yBottom(x),halfWidth+.03],.055,.065,'cross',true);
+// Thin bamboo strips: all modeled as strips, not string or cables.
+for(const seg of [[-2.1,-1,.5,1],[-2.1,1,.5,-1],[.5,-1,3.4,1],[.5,1,3.4,-1]]){
+ const [a,s,b,t]=seg;beam([a,yTop(a)+.025,(halfWidth-.03)*s],[b,yTop(b)+.025,(halfWidth-.03)*t],.012,.011,'ties',false);
+}
+for(const seg of [[-2.1,-1,1.8,1],[-2.1,1,1.8,-1]]){
+ const [a,s,b,t]=seg;beam([a,yBottom(a)+.035,(halfWidth-.05)*s],[b,yBottom(b)+.035,(halfWidth-.05)*t],.018,.012,'ties',true);
+}
+for(const s of [-1,1]){
+ const z=wheelZ*s,inf=s<0;
+ ring(wheelX,wheelY,z,.72,.655,.085,'wheels',inf,'bamboo',s);
+ for(let i=0;i<10;i++){
+  const t=i*Math.PI*2/10+.12;
+  beam([wheelX+.17*Math.cos(t),wheelY+.17*Math.sin(t),z],[wheelX+.67*Math.cos(t),wheelY+.67*Math.sin(t),z],.044,.048,'wheels',inf,'bamboo',s);
+ }
+ cylinder([wheelX,wheelY,z-.12],[wheelX,wheelY,z+.12],.205,'wheels',inf,'hub',s,32);
+ ring(wheelX,wheelY,z+s*.128,.208,.185,.025,'wheels',inf,'rim',s);
+ cylinder([wheelX,wheelY,z+s*.13],[wheelX,wheelY,z+s*.15],.085,'wheels',inf,'rim',s,24);
+ cylinder([wheelX,wheelY,z+s*.15],[wheelX,wheelY,z+s*.164],.041,'wheels',inf,'hub',s,20);
+}
+cylinder([wheelX,wheelY,-wheelZ-.04],[wheelX,wheelY,wheelZ+.04],.052,'axle',true,'bamboo',0,16);
+beam([wheelX,.84,-halfWidth-.11],[wheelX,.84,halfWidth+.11],.19,.13,'axle',true);
+for(const s of [-1,1]){
+ beam([wheelX,.735,halfWidth*s],[wheelX,yBottom(wheelX)+.09,halfWidth*s],.14,.14,'axle',true);
+ ring(wheelX,wheelY,halfWidth*s,.083,.055,.12,'axle',true,'joint');
+}
+}
+buildGeometry(defaultWidthRatio);
+const state={yaw:-.48,pitch:.32,zoom:1,explode:0,evidence:true,labels:true,dimensions:false,selected:null,rotate:false,visible:Object.fromEntries(parts.map(p=>[p.id,true])),view:'perspective'};
+const initial={yaw:-.48,pitch:.32};
+let width=0,height=0,dpr=1,drawn=[],lastTime=0,dirty=true,drag=null,needFrame=false;
+const light=V.unit([-.4,.8,1]);
+function shiftFor(m,e=state.explode){const p=parts.find(p=>p.id===m.group);let d=V.mul(p.offset,e);if(m.group==='wheels')d=[0,0,m.side*e];if(m.group==='brace')d=[0,.18*e,(m.side||Math.sign(m.vertices[0][2]))*.48*e];return d;}
+function rotatePoint(point){let [x,y,z]=V.sub(point,[0,.82,0]);let cy=Math.cos(state.yaw),sy=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);let xx=cy*x+sy*z,zz=-sy*x+cy*z;return [xx,cp*y-sp*zz,sp*y+cp*zz];}
+function project(point){const p=rotatePoint(point),scale=Math.min(width/(8.9+Math.max(0,halfWidth-1.08)*1.4),height/5.2)*state.zoom,perspective=state.view==='perspective',factor=perspective?13/(13-p[2]):1;return {x:width*.49+p[0]*scale*factor,y:height*.53-p[1]*scale*factor,z:p[2],factor};}
+function rgb(hex,f=1){let c=hex.replace('#','');return 'rgb('+[0,2,4].map(i=>Math.min(255,Math.max(0,Math.round(parseInt(c.slice(i,i+2),16)*f)))).join(',')+')';}
+function material(m){
+ let base=m.color==='hub'?'#3c4645':m.color==='rim'?'#a2aaa2':m.color==='joint'?'#cbbb8b':'#e4d4a8';
+ if(state.evidence){if(m.inferred)base=m.color==='hub'?'#497674':m.color==='rim'?'#7baba4':'#8cb5a3';else if(m.color!=='hub'&&m.color!=='rim')base=m.color==='joint'?'#c6a269':'#dfc891';}
+ if(state.selected===m.group)base=state.evidence&&m.inferred?'#68aaa3':'#d7ae63';return base;
+}
+function resize(){let r=canvas.getBoundingClientRect();width=r.width;height=r.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);dirty=true;schedule();}
+function schedule(){if(!needFrame){needFrame=true;requestAnimationFrame(frame);}}
+function faceNormal(v){return V.unit(V.cross(V.sub(v[1],v[0]),V.sub(v[2],v[0])));}
+function drawPoly(points){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
+function render(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const bg=ctx.createRadialGradient(width*.46,height*.44,10,width*.48,height*.5,Math.max(width,height)*.7);bg.addColorStop(0,'#fffef8');bg.addColorStop(1,'#eeeee3');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+ // Soft contact shadows on the plane y=0. These are visual cues, not structural parts.
+ const sh=project([.1,-.015,0]);ctx.save();ctx.translate(sh.x,sh.y);ctx.scale(1,.21);let grd=ctx.createRadialGradient(0,0,0,0,0,width*.38*state.zoom);grd.addColorStop(0,'#43564019');grd.addColorStop(1,'#43564000');ctx.fillStyle=grd;ctx.beginPath();ctx.ellipse(0,0,width*.39*state.zoom,width*.19*state.zoom,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ drawGround();drawn=[];
+ for(const m of meshes){
+  if(!state.visible[m.group])continue;
+  const offset=shiftFor(m),world=m.vertices.map(v=>V.add(v,offset)),screen=world.map(project),base=material(m);
+  for(const face of m.faces){
+   let pts=face.map(i=>screen[i]);let verts=face.map(i=>world[i]);let n=faceNormal(verts),shade=.72+.27*Math.abs(V.dot(n,light));
+   drawn.push({points:pts,depth:pts.reduce((s,p)=>s+p.z,0)/pts.length,color:rgb(base,shade),group:m.group,inferred:m.inferred});
+  }
+ }
+ drawn.sort((a,b)=>a.depth-b.depth);
+ for(const f of drawn){drawPoly(f.points);ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=state.selected===f.group?'#5b765142':'#695c3618';ctx.lineWidth=state.selected===f.group?.65:.3;ctx.stroke();}
+ if(state.dimensions)drawDimensions();
+ if(state.labels)drawLabels();
+ if(!Object.values(state.visible).some(Boolean)){ctx.fillStyle='#7c8875';ctx.font='13px Microsoft YaHei';ctx.textAlign='center';ctx.fillText('所有图层已隐藏，请在右侧勾选部件。',width/2,height/2);}
+ dirty=false;
+}
+function drawGround(){
+ ctx.save();ctx.lineWidth=.65;ctx.strokeStyle='#86987716';
+ for(let x=-4;x<=4;x+=.5){let a=project([x,-.028,-2]),b=project([x,-.028,2]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+ for(let z=-2;z<=2;z+=.5){let a=project([-4,-.028,z]),b=project([4,-.028,z]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}ctx.restore();
+}
+function label(text,point,dx,dy,group){
+ if(!state.visible[group])return;
+ let p=project(point),fontSize=width<650?10:11;
+ ctx.font=fontSize+'px Microsoft YaHei';let tw=ctx.measureText(text).width+21;
+ let x=Math.max(tw/2+12,Math.min(width-tw/2-12,p.x+dx)),y=Math.max(190,Math.min(height-132,p.y+dy));
+ ctx.strokeStyle='#8b9982';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(x,y+11);ctx.stroke();ctx.fillStyle='#768866';ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fffef6ed';ctx.strokeStyle='#dce0ce';ctx.beginPath();ctx.roundRect(x-tw/2,y-12,tw,24,5);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#526149';ctx.fillText(text,x,y);
+}
+function drawLabels(){
+ const e=state.explode;
+ if(state.selected){let m=meshes.find(m=>m.group===state.selected);let p=parts.find(p=>p.id===state.selected);let sum=[0,0,0];for(let v of m.vertices)sum=V.add(sum,v);label(p.name,V.add(V.mul(sum,1/m.vertices.length),shiftFor(m)),0,-85,p.id);return;}
+ label('01 纵向竹梁',[-1,yTop(-1)+e*.18,halfWidth],-80,-88,'frame');
+ label('05 辐条轮',[wheelX+.2,wheelY+.47,wheelZ+e],75,-65,'wheels');
+ if(width>620)label('04 细竹条拉结',[.3,yTop(.3)+e*.65,0],5,-115,'ties');
+}
+function dim(a,b,text){let p=project(a),q=project(b);ctx.save();ctx.strokeStyle='#859279';ctx.fillStyle='#6e7e64';ctx.lineWidth=.8;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);for(const t of [p,q]){ctx.beginPath();ctx.moveTo(t.x-3,t.y-5);ctx.lineTo(t.x+3,t.y+5);ctx.stroke();}let x=(p.x+q.x)/2,y=(p.y+q.y)/2-10;ctx.font='11px Microsoft YaHei';ctx.textAlign='center';ctx.fillStyle='#fbfaf0';ctx.fillRect(x-ctx.measureText(text).width/2-5,y-10,ctx.measureText(text).width+10,18);ctx.fillStyle='#64765d';ctx.fillText(text,x,y+3);ctx.restore();}
+function drawDimensions(){dim([-3.4,-.13,wheelZ+.48],[3.4,-.13,wheelZ+.48],'框架长 ≈ 4.72 D');dim([3.65,1.75,-halfWidth],[3.65,1.75,halfWidth],'宽 ≈ '+(halfWidth/wheelY).toFixed(2)+' D');dim([2.65,.0,wheelZ+state.explode],[2.65,1.44,wheelZ+state.explode],'轮径 D');}
+function frame(t){needFrame=false;if(state.rotate){let dt=lastTime?Math.min((t-lastTime)/1000,.05):0;state.yaw+=dt*.18;dirty=true;}lastTime=t;if(dirty)render();if(state.rotate)schedule();}
+function setDetail(id){let p=parts.find(p=>p.id===id);$('detail').innerHTML=p?'<h3>'+p.name+'</h3><span class="evidence-tag">'+p.evidence+'</span><p>'+p.desc+(id==='frame'?'当前框架宽为 '+(halfWidth/wheelY).toFixed(2)+'D。':'')+'</p><p>'+p.relation+'</p>':'<h3>观察完整结构</h3><span class="evidence-tag">参考图重建 + 经授权设计补全</span><p>点击模型或图层名称，查看部件的图像依据与连接关系。勾选框可独立控制各组部件的显示。</p><p>当前两轮同轴、左右对称，开放式框架内不添加连续铺板。</p>';document.querySelectorAll('.part-row').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));}
+function updateWidthUI(){const ratio=halfWidth/wheelY,text=ratio.toFixed(2),change=Math.round((halfWidth/.75-1)*100);$('bodyWidth').value=text;$('bodyWidth').setAttribute('aria-valuetext',text+' 倍轮径');$('widthValue').value=text+' D';$('widthMetric').textContent=text+' D';$('widthChange').textContent=(change>=0?'增加 ':'减少 ')+Math.abs(change)+'%';$('docWidth').textContent=text+'D';$('docTrack').textContent=(wheelZ/wheelY).toFixed(2)+'D';}
+function setBodyWidth(value){const number=Number(value);if(!Number.isFinite(number))return;const ratio=Math.max(1,Math.min(2.2,Math.round(number*20)/20));buildGeometry(ratio);updateWidthUI();setDetail(state.selected);dirty=true;schedule();}
+function select(id){state.selected=state.selected===id?null:id;setDetail(state.selected);dirty=true;schedule();}
+function updateCounts(){for(const p of parts){let n=meshes.filter(m=>m.group===p.id).length;let el=document.querySelector('[data-id="'+p.id+'"] .part-count');if(el)el.textContent=n+' 件';}}
+for(let i=0;i<parts.length;i++){
+ const p=parts[i],row=document.createElement('div');row.className='part-row';row.dataset.id=p.id;
+ row.innerHTML='<input type="checkbox" checked aria-label="显示'+p.name+'"><button class="part-button" aria-label="查看'+p.name+'说明"><span class="part-name"><span class="part-id">0'+(i+1)+'</span>'+p.name+'</span><span class="part-count"></span></button>';
+ row.querySelector('input').addEventListener('change',e=>{state.visible[p.id]=e.target.checked;if(!e.target.checked&&state.selected===p.id){state.selected=null;setDetail(null);}dirty=true;schedule();});
+ row.querySelector('button').addEventListener('click',()=>select(p.id));$('parts').appendChild(row);
+}
+for(const id of ['evidence','labels','dimensions'])$(id).addEventListener('change',e=>{state[id]=e.target.checked;dirty=true;schedule();});
+$('explode').addEventListener('input',e=>{state.explode=+e.target.value/100;$('explodeValue').value=e.target.value+'%';dirty=true;schedule();});
+$('bodyWidth').addEventListener('input',e=>setBodyWidth(e.target.value));
+$('resetWidth').addEventListener('click',()=>setBodyWidth(defaultWidthRatio));
+function stopRotation(){state.rotate=false;$('rotate').classList.remove('active');$('rotate').setAttribute('aria-pressed','false');}
+function setView(view){stopRotation();state.view=view;const preset={perspective:[-.48,.32],side:[0,0],front:[-Math.PI/2,0],top:[0,Math.PI/2-.001]}[view];state.yaw=preset[0];state.pitch=preset[1];document.querySelectorAll('[data-view]').forEach(b=>{let on=b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});dirty=true;schedule();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('rotate').addEventListener('click',()=>{state.rotate=!state.rotate;if(state.rotate){state.view='perspective';document.querySelectorAll('[data-view]').forEach(b=>{let on=b.dataset.view==='perspective';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});} $('rotate').classList.toggle('active',state.rotate);$('rotate').setAttribute('aria-pressed',String(state.rotate));lastTime=0;schedule();});
+$('reset').addEventListener('click',()=>{state.zoom=1;state.explode=0;state.selected=null;state.evidence=true;state.labels=true;state.dimensions=false;for(const p of parts)state.visible[p.id]=true;document.querySelectorAll('.part-row input').forEach(el=>el.checked=true);$('explode').value=0;$('explodeValue').value='0%';$('evidence').checked=true;$('labels').checked=true;$('dimensions').checked=false;setBodyWidth(defaultWidthRatio);setView('perspective');});
+function pointInPolygon(x,y,ps){let inside=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){let a=ps[i],b=ps[j];if(((a.y>y)!==(b.y>y))&&(x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x))inside=!inside;}return inside;}
+function pick(x,y){for(let i=drawn.length-1;i>=0;i--)if(pointInPolygon(x,y,drawn[i].points)){select(drawn[i].group);return;}state.selected=null;setDetail(null);dirty=true;schedule();}
+const pointers=new Map();let pinch=null;
+canvas.addEventListener('pointerdown',e=>{canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){let p=[...pointers.values()];pinch={distance:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]),zoom:state.zoom};if(drag)drag.moved=true;return;}stopRotation();drag={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};canvas.classList.add('dragging');});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2&&pinch){let p=[...pointers.values()],d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);state.zoom=Math.max(.5,Math.min(2.3,pinch.zoom*d/Math.max(pinch.distance,1)));dirty=true;schedule();return;}if(!drag||pinch)return;let dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY;drag.lastX=e.clientX;drag.lastY=e.clientY;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;if(drag.moved){state.yaw+=dx*.007;state.pitch=Math.max(-1.45,Math.min(1.55,state.pitch+dy*.007));state.view='perspective';document.querySelectorAll('[data-view]').forEach(b=>{let on=b.dataset.view==='perspective';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});dirty=true;schedule();}});
+function pointerEnd(e){let wasPinch=!!pinch;pointers.delete(e.pointerId);if(!wasPinch&&drag&&!drag.moved&&e.type!=='pointercancel'){let r=canvas.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);}if(!pointers.size){drag=null;pinch=null;canvas.classList.remove('dragging');}}
+canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);
+canvas.addEventListener('wheel',e=>{e.preventDefault();state.zoom=Math.max(.5,Math.min(2.3,state.zoom*Math.exp(-e.deltaY*.001)));dirty=true;schedule();},{passive:false});
+canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key))return;e.preventDefault();stopRotation();if(e.key==='ArrowLeft')state.yaw-=.09;if(e.key==='ArrowRight')state.yaw+=.09;if(e.key==='ArrowUp')state.pitch=Math.min(1.55,state.pitch+.08);if(e.key==='ArrowDown')state.pitch=Math.max(-1.45,state.pitch-.08);if(e.key==='+'||e.key==='=')state.zoom=Math.min(2.3,state.zoom*1.08);if(e.key==='-')state.zoom=Math.max(.5,state.zoom/1.08);state.view='perspective';document.querySelectorAll('[data-view]').forEach(b=>{let on=b.dataset.view==='perspective';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});dirty=true;schedule();});
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,3000);}
+$('snapshot').addEventListener('click',()=>{render();canvas.toBlob(blob=>{if(blob){download(blob,'勒勒车_结构视图.png');toast('模型图片已保存');}else toast('图片生成失败，请重试');},'image/png');});
+function objText(){let lines=['# Bamboo cart structural study; normalized wheel diameter D=1','# Frame width / D = '+(halfWidth/wheelY).toFixed(2),'# Conceptual reconstruction; not load-rated or fabrication-ready','# Geometry in assembled position; current visible groups only','# Colors and UI annotations are not included in this OBJ.','# inferred_ prefixes identify symmetric/design-completed objects.'],index=1,object=0;for(const m of meshes){if(!state.visible[m.group])continue;lines.push('o '+(m.inferred?'inferred_':'observed_')+m.group+'_'+(++object));for(const v of m.vertices)lines.push('v '+v.map(n=>(n/1.44).toFixed(6)).join(' '));for(const f of m.faces)lines.push('f '+f.map(i=>i+index).join(' '));index+=m.vertices.length;}return lines.join('\n')+'\n';}
+$('export').addEventListener('click',()=>{download(new Blob([objText()],{type:'text/plain;charset=utf-8'}),'勒勒车_装配几何.obj');toast('已导出当前可见部件，采用装配位置与 D=1 比例');});
+window.addEventListener('resize',resize);new ResizeObserver(resize).observe(canvas.parentElement);updateCounts();updateWidthUI();setDetail(null);resize();
+// Read-only diagnostics for offline verification.
+window.cartDiagnostics=()=>({widthRatio:halfWidth/wheelY,frameWidth:halfWidth*2,wheelTrack:wheelZ*2,meshCount:meshes.length,faceCount:meshes.reduce((s,m)=>s+m.faces.length,0),groups:parts.map(p=>({id:p.id,meshes:meshes.filter(m=>m.group===p.id).length,inferred:meshes.filter(m=>m.group===p.id&&m.inferred).length})),finiteGeometry:meshes.every(m=>m.vertices.every(v=>v.every(Number.isFinite))),visibleFaces:drawn.length,view:state.view,selected:state.selected,explode:state.explode,zoom:state.zoom,autoRotate:state.rotate,visible:{...state.visible},objLength:objText().length});
+</script>
+</body>
+</html>
